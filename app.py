@@ -66,6 +66,18 @@ ICON_WAVE_BADGE = """
 </svg>
 """
 
+ICON_MIC_GLOW = """
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5effdf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px;filter:drop-shadow(0 0 7px rgba(94,255,223,0.9));">
+  <rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/>
+</svg>
+"""
+
+ICON_VOICE_GLOW = """
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffe07d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px;filter:drop-shadow(0 0 7px rgba(255,224,125,0.9));">
+  <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+</svg>
+"""
+
 st.set_page_config(page_title="Sound of the Wild", page_icon="✦", layout="wide")
 
 st.markdown("""
@@ -151,6 +163,90 @@ button[data-baseweb="tab"][aria-selected="true"] {
 }
 div[data-baseweb="tab-highlight"] { display: none !important; }
 
+/* Premium Recorder Box */
+.recorder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.9rem 0 0.55rem;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(56,245,206,0.14), rgba(255,224,125,0.08));
+  border: 1px solid rgba(94, 255, 223, 0.42);
+  box-shadow: 0 0 22px rgba(56, 245, 206, 0.14);
+}
+.recorder-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #eafffa;
+  letter-spacing: 0.02em;
+}
+.recorder-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffe07d;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 224, 125, 0.14);
+  border: 1px solid rgba(255, 224, 125, 0.45);
+}
+div[data-testid="stAudioInput"] {
+  background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(20,98,104,0.28)) !important;
+  border: 1.5px solid rgba(94, 255, 223, 0.58) !important;
+  border-radius: 22px !important;
+  padding: 14px 16px !important;
+  box-shadow:
+    0 0 28px rgba(56, 245, 206, 0.20),
+    inset 0 0 18px rgba(94, 255, 223, 0.08) !important;
+}
+
+/* Premium Auto Text-to-Speech Box */
+.tts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 14px 18px 10px;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(135deg, rgba(255,224,125,0.18), rgba(56,245,206,0.16));
+  border: 1.5px solid rgba(255, 224, 125, 0.62);
+  border-bottom: none;
+  box-shadow: 0 0 28px rgba(255, 212, 92, 0.20);
+}
+.tts-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #fff6c7;
+  letter-spacing: 0.02em;
+}
+.tts-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7affea;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(56, 245, 206, 0.16);
+  border: 1px solid rgba(122, 255, 234, 0.55);
+}
+div[data-testid="stAudio"] {
+  margin-top: -16px !important;
+  background: linear-gradient(145deg, rgba(8, 30, 36, 0.88), rgba(22, 92, 98, 0.55)) !important;
+  border: 1.5px solid rgba(255, 224, 125, 0.62) !important;
+  border-top: 1px dashed rgba(255, 224, 125, 0.35) !important;
+  border-radius: 0 0 22px 22px !important;
+  padding: 10px 14px 14px !important;
+  box-shadow:
+    0 0 32px rgba(255, 212, 92, 0.22),
+    inset 0 0 18px rgba(56, 245, 206, 0.09) !important;
+}
+div[data-testid="stAudio"] audio {
+  width: 100% !important;
+  border-radius: 14px !important;
+  filter: drop-shadow(0 0 10px rgba(94, 255, 223, 0.25));
+}
+
 /* Luminous Result Card */
 @keyframes glowPulse {
   0%, 100% { box-shadow: 0 0 28px rgba(56,245,206,0.18), 0 0 55px rgba(255,212,92,0.12); }
@@ -187,14 +283,16 @@ div[data-baseweb="tab-highlight"] { display: none !important; }
 .conf-pill {
   display: inline-flex;
   align-items: center;
-  padding: 6px 16px;
+  margin-top: 2px;
+  padding: 8px 20px;
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(56,245,206,0.28), rgba(66,186,255,0.22));
-  border: 1px solid rgba(110, 255, 228, 0.75);
-  box-shadow: 0 0 18px rgba(56, 245, 206, 0.35);
+  border: 1px solid rgba(110, 255, 228, 0.78);
+  box-shadow: 0 0 22px rgba(56, 245, 206, 0.38);
   color: #eafffa;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.18rem;
+  letter-spacing: 0.02em;
 }
 .about-box {
   margin-top: 16px;
@@ -345,6 +443,12 @@ model, classes = load_model()
 
 mic_tab, file_tab = st.tabs(["Live Mic", "Upload Audio"])
 with mic_tab:
+    st.markdown(f"""
+    <div class="recorder-header">
+      <div class="recorder-title">{ICON_MIC_GLOW}Studio Live Recorder</div>
+      <div class="recorder-tag">{DURATION}s Target</div>
+    </div>
+    """, unsafe_allow_html=True)
     recorded = st.audio_input("Tap the mic. Live waves appear while you record.")
 with file_tab:
     uploaded = st.file_uploader("Choose an audio file", type=["wav", "mp3", "ogg", "flac"])
@@ -400,11 +504,14 @@ with right:
         st.warning("Low confidence. Try a clearer recording with less noise.")
 
     try:
-        st.audio(
-            speak(f"This is a {name}. Confidence {conf:.0f} percent. {about}"),
-            format="audio/mp3",
-            autoplay=True,
-        )
+        audio_bytes = speak(f"This is a {name}. Confidence {conf:.0f} percent. {about}")
+        st.markdown(f"""
+        <div class="tts-header">
+          <div class="tts-title">{ICON_VOICE_GLOW}Auto Text-to-Speech Narration</div>
+          <div class="tts-badge">Live Voice</div>
+        </div>
+        """, unsafe_allow_html=True)
+        st.audio(audio_bytes, format="audio/mp3", autoplay=True)
     except Exception:
         st.caption("Voice is unavailable. Check your internet connection.")
 
