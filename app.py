@@ -47,205 +47,202 @@ MORE = {
     "Sparrow": " It chirps constantly, moves in small groups and feeds mostly on seeds.",
 }
 
-# ---- Crisp SVG Icons (no dated emojis) ----
-ICON_WAVE_HERO = """
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f4c452" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M2 12h2l2-5 4 10 3-8 3 6 2-3h4"/>
+# ---- Luminous SVG Icons ----
+ICON_PULSE = """
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffe07d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(255,214,90,0.9));">
+  <path d="M2 12h3l2.5-6 4 12 3-9 2.5 5H22"/>
 </svg>
 """
 
-ICON_INFO = """
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5be0c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;">
-  <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+ICON_SPARK_GLOW = """
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#ffe07d" stroke="#fff6cc" stroke-width="1.2" style="vertical-align:-2px;margin-right:6px;filter:drop-shadow(0 0 8px rgba(255,210,70,0.95));">
+  <polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2"/>
 </svg>
 """
 
-ICON_CHART = """
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4c452" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px;">
-  <path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/>
+ICON_WAVE_BADGE = """
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5effdf" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-4px;margin-right:8px;filter:drop-shadow(0 0 8px rgba(94,255,223,0.85));">
+  <path d="M4 15v-6"/><path d="M9 19v-14"/><path d="M14 17v-10"/><path d="M19 14v-4"/>
 </svg>
 """
 
-ICON_SPARK = """
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f4c452" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;">
-  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-</svg>
-"""
-
-st.set_page_config(page_title="Sound of the Wild", page_icon="◈", layout="wide")
+st.set_page_config(page_title="Sound of the Wild", page_icon="✦", layout="wide")
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg-deep: #071918;
-  --bg-card: rgba(17, 48, 45, 0.58);
-  --border-soft: rgba(244, 196, 82, 0.22);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --gold: #f4c452;
-  --mint: #5be0c2;
-  --text-main: #f4f1e6;
-  --text-muted: rgba(244, 241, 230, 0.68);
-}
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 .stApp {
   background:
-    radial-gradient(900px 420px at 50% -80px, rgba(91, 224, 194, 0.14), transparent 70%),
-    radial-gradient(700px 380px at 85% 15%, rgba(244, 196, 82, 0.08), transparent 70%),
-    var(--bg-deep);
-  color: var(--text-main);
+    radial-gradient(circle at 18% 12%, rgba(56, 245, 206, 0.24), transparent 36%),
+    radial-gradient(circle at 84% 16%, rgba(255, 204, 77, 0.24), transparent 38%),
+    radial-gradient(circle at 50% 88%, rgba(45, 168, 255, 0.16), transparent 45%),
+    linear-gradient(160deg, #072229 0%, #0b363a 52%, #06181f 100%);
+  color: #f7fffd;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 header[data-testid="stHeader"] { background: transparent; }
-.block-container { max-width: 1180px; padding-top: 2.2rem; padding-bottom: 3.5rem; }
+.block-container { max-width: 1180px; padding-top: 2rem; padding-bottom: 3.5rem; }
+label, .stApp p { color: #f2fffc; }
 
-h1, h2, h3 {
-  font-family: 'Fraunces', serif !important;
-  color: var(--text-main) !important;
-  letter-spacing: -0.02em;
-}
-label, .stApp p { color: var(--text-main); }
-
-/* Hero Section */
-.hero-wrap {
+/* Glowing Hero */
+.hero {
   text-align: center;
-  padding: 0.6rem 0 1.8rem;
+  padding: 1.4rem 1.5rem 2rem;
+  margin-bottom: 1.2rem;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(56,245,206,0.06));
+  border: 1px solid rgba(120, 255, 228, 0.32);
+  box-shadow:
+    0 0 40px rgba(56, 245, 206, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-.hero-badge {
+.hero-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(244, 196, 82, 0.10);
-  border: 1px solid rgba(244, 196, 82, 0.28);
-  color: var(--gold);
+  background: linear-gradient(90deg, rgba(255,209,82,0.22), rgba(56,245,206,0.22));
+  border: 1px solid rgba(255, 224, 125, 0.65);
+  box-shadow: 0 0 20px rgba(255, 209, 82, 0.28);
+  color: #fff2b2;
   font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  margin-bottom: 12px;
 }
 .hero-title {
   font-family: 'Fraunces', serif;
-  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.08;
-  margin: 0;
-  background: linear-gradient(180deg, #fffdf6 20%, #d8e5df 100%);
+  font-size: clamp(2.6rem, 6vw, 4.3rem);
+  font-weight: 800;
+  margin: 0.65rem 0 0.35rem;
+  line-height: 1.05;
+  background: linear-gradient(90deg, #ffffff 0%, #85ffea 48%, #ffe07d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgba(94, 255, 223, 0.28));
 }
 .hero-sub {
-  color: var(--text-muted);
-  font-size: 1.04rem;
-  margin-top: 10px;
+  color: rgba(235, 255, 250, 0.86);
+  font-size: 1.06rem;
+  margin: 0;
 }
 
-/* Tabs */
+/* Radiant Tabs */
+div[data-baseweb="tab-list"] {
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid rgba(120, 255, 228, 0.22);
+}
 button[data-baseweb="tab"] {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-weight: 600 !important;
-  font-size: 0.94rem !important;
-  color: var(--text-muted) !important;
-  padding: 10px 22px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  color: rgba(235, 255, 250, 0.75) !important;
+  padding: 10px 24px !important;
 }
 button[data-baseweb="tab"][aria-selected="true"] {
-  color: var(--gold) !important;
+  background: linear-gradient(135deg, rgba(56,245,206,0.24), rgba(255,212,92,0.24)) !important;
+  color: #fff6c7 !important;
+  box-shadow: 0 0 18px rgba(56, 245, 206, 0.28);
 }
-div[data-baseweb="tab-highlight"] {
-  background-color: var(--gold) !important;
-}
+div[data-baseweb="tab-highlight"] { display: none !important; }
 
-/* Result Card */
+/* Luminous Result Card */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 28px rgba(56,245,206,0.18), 0 0 55px rgba(255,212,92,0.12); }
+  50% { box-shadow: 0 0 38px rgba(255,212,92,0.28), 0 0 68px rgba(56,245,206,0.22); }
+}
 .result-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-soft);
-  border-radius: 22px;
-  padding: 28px 30px 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  position: relative;
+  border-radius: 26px;
+  padding: 30px 32px 26px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(28,112,115,0.28));
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 224, 125, 0.55);
+  animation: glowPulse 4.2s ease-in-out infinite;
   margin-bottom: 14px;
 }
 .eyebrow {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 4px;
+  color: #ffe07d;
 }
 .species-name {
   font-family: 'Fraunces', serif;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
-  line-height: 1.05;
-  color: #fffdf5;
-  margin: 2px 0 10px;
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  margin: 6px 0 12px;
+  background: linear-gradient(90deg, #fffdf2, #ffe07d 55%, #69ffe2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 212, 92, 0.35));
 }
 .conf-pill {
   display: inline-flex;
   align-items: center;
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(91, 224, 194, 0.12);
-  border: 1px solid rgba(91, 224, 194, 0.32);
-  color: var(--mint);
-  font-weight: 600;
-  font-size: 0.92rem;
-  margin-bottom: 12px;
+  background: linear-gradient(90deg, rgba(56,245,206,0.28), rgba(66,186,255,0.22));
+  border: 1px solid rgba(110, 255, 228, 0.75);
+  box-shadow: 0 0 18px rgba(56, 245, 206, 0.35);
+  color: #eafffa;
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 .about-box {
-  background: rgba(8, 28, 26, 0.65);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--mint);
-  border-radius: 14px;
-  padding: 16px 18px;
-  margin-top: 14px;
-  font-size: 0.98rem;
-  line-height: 1.68;
-  color: rgba(244, 241, 230, 0.92);
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(6, 25, 31, 0.58);
+  border: 1px solid rgba(120, 255, 228, 0.32);
+  box-shadow: inset 0 0 22px rgba(56, 245, 206, 0.08);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #f4fffc;
 }
 
-/* Section Heading */
-.section-head {
-  font-family: 'Fraunces', serif;
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: var(--text-main);
-  margin: 2.2rem 0 0.8rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Media Frame */
+/* Glowing Image Frame */
 [data-testid="stImage"] img {
-  border-radius: 22px;
-  border: 1px solid var(--border-soft);
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
-  max-height: 500px;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 224, 125, 0.65);
+  box-shadow: 0 0 36px rgba(56, 245, 206, 0.25), 0 24px 55px rgba(0, 0, 0, 0.45);
+  max-height: 510px;
   object-fit: cover;
   width: 100%;
 }
 
-/* Progress bar accent */
+/* Glowing Progress Bar */
 div[data-testid="stProgress"] > div > div > div > div {
-  background: linear-gradient(90deg, #5be0c2, #f4c452);
+  background: linear-gradient(90deg, #38f5ce, #69d2ff, #ffe07d) !important;
+  box-shadow: 0 0 16px rgba(94, 255, 223, 0.75);
 }
 
-/* Alerts & Uploader polish */
-div[data-testid="stFileUploader"] {
-  background: var(--bg-card);
-  border: 1px dashed rgba(244, 196, 82, 0.35);
-  border-radius: 16px;
-  padding: 12px;
+/* Section Title */
+.glow-heading {
+  font-family: 'Fraunces', serif;
+  font-size: 1.95rem;
+  font-weight: 700;
+  margin: 2.4rem 0 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(120, 255, 228, 0.28);
+  background: linear-gradient(90deg, #ffffff, #7affea, #ffe07d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-div[data-testid="stAlert"] {
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle);
+
+div[data-testid="stFileUploader"] {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px dashed rgba(255, 224, 125, 0.6);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 0 22px rgba(255, 212, 92, 0.12);
 }
 </style>
 """, unsafe_allow_html=True)
@@ -310,17 +307,18 @@ def speak(text):
 
 
 def style(fig, ax, title):
-    fig.patch.set_facecolor("#0b2422")
-    ax.set_facecolor("#10302d")
-    ax.set_title(title, color="#f4f1e6", loc="left", fontweight="bold", fontsize=11.5, pad=10)
-    ax.tick_params(colors="#cbd6d1", labelsize=9)
-    ax.xaxis.label.set_color("#cbd6d1")
-    ax.yaxis.label.set_color("#cbd6d1")
+    fig.patch.set_facecolor("#092229")
+    ax.set_facecolor("#0e323b")
+    ax.set_title(title, color="#fff7d6", loc="left", fontweight="bold", fontsize=12, pad=10)
+    ax.tick_params(colors="#b8f7eb", labelsize=9.5)
+    ax.xaxis.label.set_color("#b8f7eb")
+    ax.yaxis.label.set_color("#b8f7eb")
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
     for spine in ("left", "bottom"):
-        ax.spines[spine].set_color("#25534e")
-    ax.grid(axis="x", color="#224b46", linestyle="--", linewidth=0.6, alpha=0.55)
+        ax.spines[spine].set_color("#38f5ce")
+        ax.spines[spine].set_alpha(0.45)
+    ax.grid(axis="x", color="#5effdf", linestyle=":", linewidth=0.7, alpha=0.25)
     ax.set_axisbelow(True)
 
 
@@ -330,12 +328,12 @@ def show(fig):
     plt.close(fig)
 
 
-# ---- Header ----
+# ---- Glowing Header ----
 st.markdown(f"""
-<div class="hero-wrap">
-  <div class="hero-badge">{ICON_WAVE_HERO} Acoustic AI Classifier</div>
+<div class="hero">
+  <div class="hero-chip">{ICON_PULSE} Aurora Acoustic AI</div>
   <h1 class="hero-title">Sound of the Wild</h1>
-  <div class="hero-sub">Record or upload a call, and identify the species in seconds.</div>
+  <p class="hero-sub">Record or upload a call, and see the species light up in real time.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -345,9 +343,9 @@ if not MODEL_PATH.exists():
 
 model, classes = load_model()
 
-mic_tab, file_tab = st.tabs(["Record Live", "Upload Audio"])
+mic_tab, file_tab = st.tabs(["Live Mic", "Upload Audio"])
 with mic_tab:
-    recorded = st.audio_input("Tap the microphone to record a clear call.")
+    recorded = st.audio_input("Tap the mic. Live waves appear while you record.")
 with file_tab:
     uploaded = st.file_uploader("Choose an audio file", type=["wav", "mp3", "ogg", "flac"])
 
@@ -359,7 +357,7 @@ if source is None:
 try:
     data = preprocess(source.getvalue())
 except Exception:
-    st.error("This audio could not be read. Try a standard WAV file.")
+    st.error("This audio could not be read. Try a WAV file.")
     st.stop()
 
 if data is None:
@@ -378,29 +376,28 @@ conf = float(probs[best]) * 100
 name, page, about = INFO.get(label, (label, label, "Wildlife species detected from audio."))
 about += MORE.get(label, "")
 
-# ---- Results ----
 left, right = st.columns([1, 1.08], gap="large")
 
 with left:
     try:
         st.image(photo_for(label, page), use_container_width=True)
     except Exception:
-        st.caption(f"Photo not available. Add images/{label}.jpg to display one.")
+        st.caption(f"Photo not available. Add images/{label}.jpg to show one.")
 
 with right:
     st.markdown(f"""
     <div class="result-card">
-      <div class="eyebrow">{ICON_SPARK} Identified Species</div>
+      <div class="eyebrow">{ICON_SPARK_GLOW}Identified Species</div>
       <div class="species-name">{name}</div>
       <div class="conf-pill">{conf:.2f}% confidence</div>
-      <div class="about-box">{ICON_INFO}{about}</div>
+      <div class="about-box">{about}</div>
     </div>
     """, unsafe_allow_html=True)
 
     st.progress(min(max(conf / 100, 0.0), 1.0))
 
     if conf < 60:
-        st.warning("Low confidence. Try a clearer recording with less background noise.")
+        st.warning("Low confidence. Try a clearer recording with less noise.")
 
     try:
         st.audio(
@@ -409,22 +406,21 @@ with right:
             autoplay=True,
         )
     except Exception:
-        st.caption("Voice playback is unavailable. Check your internet connection.")
+        st.caption("Voice is unavailable. Check your internet connection.")
 
-# ---- Acoustic Analysis ----
-st.markdown(f'<div class="section-head">{ICON_CHART}Sound Analysis</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="glow-heading">{ICON_WAVE_BADGE}Sound Analysis</div>', unsafe_allow_html=True)
 
 wave_col, mel_col = st.columns(2, gap="large")
 
 fig, ax = plt.subplots(figsize=(6, 3.4))
-librosa.display.waveshow(clip, sr=SR, ax=ax, color="#5be0c2", linewidth=0.9)
+librosa.display.waveshow(clip, sr=SR, ax=ax, color="#5effdf", linewidth=1.05)
 style(fig, ax, "Captured Audio Waveform")
 with wave_col:
     show(fig)
 
 fig, ax = plt.subplots(figsize=(6, 3.4))
 librosa.display.specshow(
-    logmel, sr=SR, hop_length=HOP, x_axis="time", y_axis="mel", fmax=FMAX, cmap="magma", ax=ax
+    logmel, sr=SR, hop_length=HOP, x_axis="time", y_axis="mel", fmax=FMAX, cmap="inferno", ax=ax
 )
 style(fig, ax, "Log-Mel Spectrogram")
 with mel_col:
@@ -436,10 +432,10 @@ bar_labels = [INFO.get(classes[i], (classes[i],))[0] for i in order]
 bars = ax.barh(
     bar_labels,
     probs[order] * 100,
-    color=["#f4c452" if i == best else "#2b6f66" for i in order],
+    color=["#ffe07d" if i == best else "#27c7b8" for i in order],
     height=0.68,
 )
-ax.bar_label(bars, fmt="%.1f%%", color="#f4f1e6", padding=5, fontsize=9.5)
-ax.set_xlim(0, 114)
-style(fig, ax, f"Confidence Distribution Across All {len(classes)} Classes")
+ax.bar_label(bars, fmt="%.1f%%", color="#fff7d6", padding=6, fontsize=9.5, fontweight="bold")
+ax.set_xlim(0, 115)
+style(fig, ax, f"Confidence for All {len(classes)} Classes")
 show(fig)
