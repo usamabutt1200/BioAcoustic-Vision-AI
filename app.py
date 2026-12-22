@@ -73,6 +73,12 @@ ICON_MIC_GLOW = """
 </svg>
 """
 
+ICON_UPLOAD_GLOW = """
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffe07d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px;filter:drop-shadow(0 0 7px rgba(255,224,125,0.9));">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+</svg>
+"""
+
 ICON_VOICE_GLOW = """
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffe07d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;filter:drop-shadow(0 0 8px rgba(255,224,125,0.95));">
   <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
@@ -143,62 +149,150 @@ label, .stApp p { color: #f2fffc; }
   margin: 0;
 }
 
-/* Radiant Tabs */
+/* Radiant Pill Tabs (override red Streamlit highlight) */
+div[data-testid="stTabs"] [data-baseweb="tab-list"],
 div[data-baseweb="tab-list"] {
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 6px;
-  border-radius: 16px;
-  border: 1px solid rgba(120, 255, 228, 0.22);
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  background: rgba(6, 25, 31, 0.68) !important;
+  padding: 7px !important;
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(120, 255, 228, 0.35) !important;
+  box-shadow: 0 0 26px rgba(56, 245, 206, 0.14) !important;
 }
 button[data-baseweb="tab"] {
-  border-radius: 12px !important;
+  width: 100% !important;
+  justify-content: center !important;
+  border-radius: 14px !important;
   font-weight: 700 !important;
-  color: rgba(235, 255, 250, 0.75) !important;
-  padding: 10px 24px !important;
+  font-size: 1rem !important;
+  color: rgba(235, 255, 250, 0.78) !important;
+  padding: 12px 24px !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+button[data-baseweb="tab"]:hover {
+  color: #fff6c7 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
 }
 button[data-baseweb="tab"][aria-selected="true"] {
-  background: linear-gradient(135deg, rgba(56,245,206,0.24), rgba(255,212,92,0.24)) !important;
-  color: #fff6c7 !important;
-  box-shadow: 0 0 18px rgba(56, 245, 206, 0.28);
+  background: linear-gradient(135deg, rgba(56,245,206,0.28), rgba(255,212,92,0.28)) !important;
+  border: 1px solid rgba(255, 224, 125, 0.72) !important;
+  color: #fff8d6 !important;
+  box-shadow: 0 0 22px rgba(56, 245, 206, 0.32), 0 0 14px rgba(255, 212, 92, 0.24) !important;
 }
-div[data-baseweb="tab-highlight"] { display: none !important; }
+div[data-baseweb="tab-highlight"],
+div[data-baseweb="tab-border"] {
+  display: none !important;
+  background: transparent !important;
+}
 
-/* Premium Recorder Box */
-.recorder-header {
+/* Premium Recorder & Upload Header Cards */
+.input-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0.9rem 0 0.55rem;
-  padding: 10px 16px;
-  border-radius: 16px;
-  background: linear-gradient(90deg, rgba(56,245,206,0.14), rgba(255,224,125,0.08));
-  border: 1px solid rgba(94, 255, 223, 0.42);
-  box-shadow: 0 0 22px rgba(56, 245, 206, 0.14);
+  margin: 0.95rem 0 0.6rem;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(56,245,206,0.16), rgba(255,224,125,0.10));
+  border: 1px solid rgba(94, 255, 223, 0.48);
+  box-shadow: 0 0 24px rgba(56, 245, 206, 0.16);
 }
-.recorder-title {
+.input-title {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   color: #eafffa;
   letter-spacing: 0.02em;
 }
-.recorder-tag {
+.input-tag {
   font-size: 0.75rem;
   font-weight: 700;
   color: #ffe07d;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(255, 224, 125, 0.14);
-  border: 1px solid rgba(255, 224, 125, 0.45);
+  background: rgba(255, 224, 125, 0.16);
+  border: 1px solid rgba(255, 224, 125, 0.55);
 }
 div[data-testid="stAudioInput"] {
   background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(20,98,104,0.28)) !important;
-  border: 1.5px solid rgba(94, 255, 223, 0.58) !important;
+  border: 1.5px solid rgba(94, 255, 223, 0.62) !important;
   border-radius: 22px !important;
   padding: 14px 16px !important;
   box-shadow:
-    0 0 28px rgba(56, 245, 206, 0.20),
+    0 0 28px rgba(56, 245, 206, 0.22),
     inset 0 0 18px rgba(94, 255, 223, 0.08) !important;
+}
+div[data-testid="stFileUploader"] {
+  background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(24,96,105,0.24)) !important;
+  border: 1.5px dashed rgba(255, 224, 125, 0.72) !important;
+  border-radius: 22px !important;
+  padding: 16px !important;
+  box-shadow: 0 0 28px rgba(255, 212, 92, 0.16) !important;
+}
+
+/* Filled-out Dashboard Empty State */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.kpi-card {
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(18,86,94,0.32));
+  border: 1px solid rgba(120, 255, 228, 0.36);
+  box-shadow: 0 0 24px rgba(56, 245, 206, 0.12);
+}
+.kpi-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffe07d;
+}
+.kpi-val {
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 4px 0 2px;
+}
+.kpi-sub {
+  font-size: 0.85rem;
+  color: rgba(232, 255, 250, 0.78);
+}
+.roster-card {
+  margin-top: 16px;
+  border-radius: 22px;
+  padding: 20px 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(13,64,72,0.38));
+  border: 1px solid rgba(255, 224, 125, 0.36);
+  box-shadow: 0 0 28px rgba(255, 212, 92, 0.10);
+}
+.roster-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7affea;
+  margin-bottom: 12px;
+}
+.roster-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.roster-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #fff8dc;
+  background: rgba(56, 245, 206, 0.12);
+  border: 1px solid rgba(120, 255, 228, 0.42);
 }
 
 /* Unified Glowing Auto Text-to-Speech Card */
@@ -334,14 +428,6 @@ div[data-testid="stProgress"] > div > div > div > div {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
-div[data-testid="stFileUploader"] {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1.5px dashed rgba(255, 224, 125, 0.6);
-  border-radius: 18px;
-  padding: 12px;
-  box-shadow: 0 0 22px rgba(255, 212, 92, 0.12);
-}
 </style>
 """, unsafe_allow_html=True)
 
@@ -444,18 +530,49 @@ model, classes = load_model()
 mic_tab, file_tab = st.tabs(["Live Mic", "Upload Audio"])
 with mic_tab:
     st.markdown(f"""
-    <div class="recorder-header">
-      <div class="recorder-title">{ICON_MIC_GLOW}Studio Live Recorder</div>
-      <div class="recorder-tag">{DURATION}s Target</div>
+    <div class="input-header">
+      <div class="input-title">{ICON_MIC_GLOW}Studio Live Recorder</div>
+      <div class="input-tag">{DURATION}s Target</div>
     </div>
     """, unsafe_allow_html=True)
     recorded = st.audio_input("Tap the mic. Live waves appear while you record.")
 with file_tab:
+    st.markdown(f"""
+    <div class="input-header">
+      <div class="input-title">{ICON_UPLOAD_GLOW}Audio File Dropzone</div>
+      <div class="input-tag">WAV · MP3 · OGG · FLAC</div>
+    </div>
+    """, unsafe_allow_html=True)
     uploaded = st.file_uploader("Choose an audio file", type=["wav", "mp3", "ogg", "flac"])
 
 source = uploaded or recorded   # remove the uploaded file to use the mic again
 if source is None:
-    st.info(f"Record about {DURATION} seconds of clear sound to begin.")
+    species_pills = "".join(
+        f'<span class="roster-pill">{INFO[c][0]}</span>' for c in classes if c in INFO
+    )
+    st.markdown(f"""
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Model Classes</div>
+        <div class="kpi-val">{len(classes)}</div>
+        <div class="kpi-sub">EfficientNet-B0 Acoustic</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Capture Window</div>
+        <div class="kpi-val">{DURATION}s</div>
+        <div class="kpi-sub">Auto-trimmed &amp; padded</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sample Rate</div>
+        <div class="kpi-val">{SR / 1000:.2f} kHz</div>
+        <div class="kpi-sub">{N_MELS}-band Log-Mel</div>
+      </div>
+    </div>
+    <div class="roster-card">
+      <div class="roster-title">{ICON_SPARK_GLOW}Supported Wildlife Roster</div>
+      <div class="roster-pills">{species_pills}</div>
+    </div>
+    """, unsafe_allow_html=True)
     st.stop()
 
 try:
