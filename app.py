@@ -1,3 +1,4 @@
+import base64
 import io
 from pathlib import Path
 
@@ -73,7 +74,7 @@ ICON_MIC_GLOW = """
 """
 
 ICON_VOICE_GLOW = """
-<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffe07d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px;filter:drop-shadow(0 0 7px rgba(255,224,125,0.9));">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffe07d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;filter:drop-shadow(0 0 8px rgba(255,224,125,0.95));">
   <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
 </svg>
 """
@@ -200,22 +201,28 @@ div[data-testid="stAudioInput"] {
     inset 0 0 18px rgba(94, 255, 223, 0.08) !important;
 }
 
-/* Premium Auto Text-to-Speech Box */
-.tts-header {
+/* Unified Glowing Auto Text-to-Speech Card */
+.tts-card {
+  margin-top: 14px;
+  border-radius: 22px;
+  padding: 16px 18px 18px;
+  background: linear-gradient(145deg, rgba(255, 224, 125, 0.14), rgba(16, 78, 86, 0.55));
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 224, 125, 0.65);
+  box-shadow:
+    0 0 32px rgba(255, 212, 92, 0.22),
+    0 0 55px rgba(56, 245, 206, 0.12),
+    inset 0 0 18px rgba(56, 245, 206, 0.08);
+}
+.tts-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 14px;
-  padding: 14px 18px 10px;
-  border-radius: 22px 22px 0 0;
-  background: linear-gradient(135deg, rgba(255,224,125,0.18), rgba(56,245,206,0.16));
-  border: 1.5px solid rgba(255, 224, 125, 0.62);
-  border-bottom: none;
-  box-shadow: 0 0 28px rgba(255, 212, 92, 0.20);
+  margin-bottom: 12px;
 }
 .tts-title {
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   color: #fff6c7;
   letter-spacing: 0.02em;
 }
@@ -225,26 +232,18 @@ div[data-testid="stAudioInput"] {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #7affea;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
   background: rgba(56, 245, 206, 0.16);
   border: 1px solid rgba(122, 255, 234, 0.55);
+  box-shadow: 0 0 12px rgba(56, 245, 206, 0.25);
 }
-div[data-testid="stAudio"] {
-  margin-top: -16px !important;
-  background: linear-gradient(145deg, rgba(8, 30, 36, 0.88), rgba(22, 92, 98, 0.55)) !important;
-  border: 1.5px solid rgba(255, 224, 125, 0.62) !important;
-  border-top: 1px dashed rgba(255, 224, 125, 0.35) !important;
-  border-radius: 0 0 22px 22px !important;
-  padding: 10px 14px 14px !important;
-  box-shadow:
-    0 0 32px rgba(255, 212, 92, 0.22),
-    inset 0 0 18px rgba(56, 245, 206, 0.09) !important;
-}
-div[data-testid="stAudio"] audio {
-  width: 100% !important;
-  border-radius: 14px !important;
-  filter: drop-shadow(0 0 10px rgba(94, 255, 223, 0.25));
+.tts-player {
+  width: 100%;
+  height: 46px;
+  border-radius: 14px;
+  outline: none;
+  filter: drop-shadow(0 0 12px rgba(94, 255, 223, 0.22));
 }
 
 /* Luminous Result Card */
@@ -317,6 +316,7 @@ div[data-testid="stAudio"] audio {
 }
 
 /* Glowing Progress Bar */
+div[data-testid="stProgress"] > div > div > div,
 div[data-testid="stProgress"] > div > div > div > div {
   background: linear-gradient(90deg, #38f5ce, #69d2ff, #ffe07d) !important;
   box-shadow: 0 0 16px rgba(94, 255, 223, 0.75);
@@ -505,13 +505,16 @@ with right:
 
     try:
         audio_bytes = speak(f"This is a {name}. Confidence {conf:.0f} percent. {about}")
+        audio_b64 = base64.b64encode(audio_bytes).decode("ascii")
         st.markdown(f"""
-        <div class="tts-header">
-          <div class="tts-title">{ICON_VOICE_GLOW}Auto Text-to-Speech Narration</div>
-          <div class="tts-badge">Live Voice</div>
+        <div class="tts-card">
+          <div class="tts-top">
+            <div class="tts-title">{ICON_VOICE_GLOW}Auto Text-to-Speech Narration</div>
+            <div class="tts-badge">Live Voice</div>
+          </div>
+          <audio class="tts-player" controls autoplay src="data:audio/mp3;base64,{audio_b64}"></audio>
         </div>
         """, unsafe_allow_html=True)
-        st.audio(audio_bytes, format="audio/mp3", autoplay=True)
     except Exception:
         st.caption("Voice is unavailable. Check your internet connection.")
 
