@@ -35,7 +35,9 @@ INFO = {
     "Sparrow": ("Sparrow", "House_sparrow", "A small, friendly bird that often lives close to people."),
 }
 
-st.set_page_config(page_title="Sound of the Wild", page_icon="🦚", layout="centered")
+MORE = {'Craw': ' Its grey neck and black body make it easy to spot, and it often moves in noisy groups near people.', 'Bulbul': ' It often perches in pairs on bushes and feeds on fruit and insects.', 'Duck': ' It spends much of its day feeding in ponds and lakes, often in flocks.', 'Koyal': ' The male is glossy black with red eyes, while the female is brown and spotted.', 'Lion': ' Males are known for their thick manes, while females do most of the hunting.', 'Peacock': ' Its loud call is often heard before rain, and it is the national bird of India.', 'Pigeon': ' It lives comfortably in cities and is known for its soft cooing.', 'Rooster': ' It has a bright red comb and guards its flock carefully.', 'Sparrow': ' It chirps constantly, moves in small groups and feeds mostly on seeds.'}
+
+st.set_page_config(page_title="Sound of the Wild", page_icon="🦚", layout="wide")
 
 st.markdown("""
 <style>
@@ -48,8 +50,13 @@ label, .stApp p {color:#f3efe2;}
 .result .name {font-family:'Fraunces',serif; font-size:clamp(2.6rem,9vw,4.5rem); font-weight:800;
   color:#ffc94d; text-shadow:0 0 28px rgba(255,201,77,.45); line-height:1.1;}
 .result .score {font-size:1.3rem; color:#5fe0c0; font-weight:600;}
-.about {background:#143c39; border-left:4px solid #ffc94d; border-radius:6px;
-  padding:18px 22px; margin:8px 0 18px; font-size:1.1rem; line-height:1.6;}
+.about {background:linear-gradient(150deg,#17453f,#102f2d); border:1px solid rgba(255,201,77,.35);
+  border-radius:16px; padding:20px 24px; margin:10px 0 18px; font-size:1.05rem; line-height:1.7;}
+.block-container {max-width:1150px; padding-top:2.5rem;}
+[data-testid="stImage"] img {border-radius:20px; border:2px solid #ffc94d;
+  box-shadow:0 18px 45px rgba(0,0,0,.45); max-height:520px; object-fit:cover;}
+.stApp h1 {text-align:center; font-size:clamp(2.4rem,6vw,3.8rem);}
+.intro {text-align:center; opacity:.8; margin-bottom:24px;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -118,7 +125,7 @@ def show(fig):
 
 
 st.title("🦚 Sound of the Wild")
-st.write("Record or upload a call, and find out who is speaking.")
+st.markdown('<div class="intro">Record or upload a call, and find out who is speaking.</div>', unsafe_allow_html=True)
 
 if not MODEL_PATH.exists():
     st.error("Put best_bird_model.pth in the same folder as app.py.")
@@ -151,41 +158,49 @@ with torch.no_grad():
 best = int(probs.argmax())
 label, conf = classes[best], float(probs[best]) * 100
 name, page, about = INFO[label]
+about += MORE[label]
 
-st.markdown(f"""<div class="result"><div>Identified species</div>
+left, right = st.columns(2, gap="large")
+
+with left:
+    try:
+        st.image(photo_for(label, page), use_container_width=True)
+    except Exception:
+        st.caption(f"Photo not available. Add images/{label}.jpg to show one.")
+
+with right:
+    st.markdown(f"""<div class="result"><div>Identified species</div>
 <div class="name">{name}</div><div class="score">{conf:.2f}% confidence</div></div>""",
-            unsafe_allow_html=True)
-if conf < 60:
-    st.warning("Low confidence. Try a clearer recording with less noise.")
-
-try:
-    st.image(photo_for(label, page), use_container_width=True)
-except Exception:
-    st.caption(f"Photo not available. Add images/{label}.jpg to show one.")
-
-st.markdown(f'<div class="about">{about}</div>', unsafe_allow_html=True)
-
-try:
-    st.audio(speak(f"This is a {name}. Confidence {conf:.0f} percent. {about}"),
-             format="audio/mp3", autoplay=True)
-except Exception:
-    st.caption("Voice is unavailable. Check your internet connection.")
+                unsafe_allow_html=True)
+    st.progress(min(conf / 100, 1.0))
+    if conf < 60:
+        st.warning("Low confidence. Try a clearer recording with less noise.")
+    st.markdown(f'<div class="about">{about}</div>', unsafe_allow_html=True)
+    try:
+        st.audio(speak(f"This is a {name}. Confidence {conf:.0f} percent. {about}"),
+                 format="audio/mp3", autoplay=True)
+    except Exception:
+        st.caption("Voice is unavailable. Check your internet connection.")
 
 st.header("Sound analysis")
 
-fig, ax = plt.subplots(figsize=(8, 2.6))
+wave_col, mel_col = st.columns(2, gap="large")
+
+fig, ax = plt.subplots(figsize=(6, 3.4))
 librosa.display.waveshow(clip, sr=SR, ax=ax, color="#5fe0c0")
 style(fig, ax, "Captured audio waveform")
-show(fig)
+with wave_col:
+    show(fig)
 
-fig, ax = plt.subplots(figsize=(8, 3.2))
+fig, ax = plt.subplots(figsize=(6, 3.4))
 librosa.display.specshow(logmel, sr=SR, hop_length=HOP, x_axis="time",
                          y_axis="mel", fmax=FMAX, cmap="magma", ax=ax)
 style(fig, ax, "Log-Mel spectrogram")
-show(fig)
+with mel_col:
+    show(fig)
 
 order = np.argsort(probs)
-fig, ax = plt.subplots(figsize=(8, 3.6))
+fig, ax = plt.subplots(figsize=(12, 3.8))
 bars = ax.barh([INFO[classes[i]][0] for i in order], probs[order] * 100,
                color=["#ffc94d" if i == best else "#3c8f80" for i in order])
 ax.bar_label(bars, fmt="%.1f%%", color="#f3efe2", padding=3)
